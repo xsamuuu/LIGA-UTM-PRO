@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    /*
+      Barlow y Barlow Condensed: familia industrial de uso deportivo. La
+      condensada se reserva para marcadores, posiciones y dorsales, donde el
+      ancho estrecho permite cifras grandes sin romper la retícula.
+    */
+    --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Barlow Condensed', 'Barlow', ui-sans-serif, system-ui, sans-serif;
+
+    /* Paleta FutbolPro: césped, tiza de las líneas y las tarjetas del árbitro. */
+    --color-pitch: #08211a;
+    --color-pitch-soft: #0f3325;
+    --color-turf: #15803d;
+    --color-turf-deep: #14532d;
+    --color-chalk: #f4f8f1;
+    --color-card-yellow: #f2b705;
+    --color-card-red: #d7263d;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+:root {
+    /* Fondo tiza: el blanco de las líneas del campo, no un blanco puro. */
+    --background: hsl(100, 25%, 97%);
+    --foreground: hsl(157, 40%, 10%);
+    --card: hsl(0, 0%, 100%);
+    --card-foreground: hsl(157, 40%, 10%);
+    --popover: hsl(0, 0%, 100%);
+    --popover-foreground: hsl(157, 40%, 10%);
+    --primary: hsl(142, 72%, 22%);
+    --primary-foreground: hsl(100, 30%, 97%);
+    --secondary: hsl(120, 18%, 93%);
+    --secondary-foreground: hsl(157, 40%, 14%);
+    --muted: hsl(120, 16%, 94%);
+    --muted-foreground: hsl(155, 12%, 40%);
+    --accent: hsl(120, 22%, 91%);
+    --accent-foreground: hsl(157, 40%, 14%);
+    --destructive: hsl(350, 72%, 50%);
+    --destructive-foreground: hsl(0, 0%, 98%);
+    --border: hsl(130, 14%, 87%);
+    --input: hsl(130, 14%, 84%);
+    --ring: hsl(142, 72%, 30%);
+    --chart-1: hsl(142, 72%, 29%);
+    --chart-2: hsl(43, 92%, 48%);
+    --chart-3: hsl(350, 72%, 50%);
+    --chart-4: hsl(174, 62%, 32%);
+    --chart-5: hsl(199, 68%, 38%);
+    --radius: 0.375rem;
+    /* Barra lateral con el verde de tribuna: separa gestión de contenido. */
+    --sidebar-background: hsl(157, 62%, 8%);
+    --sidebar-foreground: hsl(120, 20%, 82%);
+    --sidebar-primary: hsl(43, 92%, 48%);
+    --sidebar-primary-foreground: hsl(157, 62%, 8%);
+    --sidebar-accent: hsl(157, 40%, 15%);
+    --sidebar-accent-foreground: hsl(100, 30%, 96%);
+    --sidebar-border: hsl(157, 32%, 17%);
+    --sidebar-ring: hsl(43, 92%, 48%);
+}
+
+.dark {
+    --background: hsl(158, 40%, 6%);
+    --foreground: hsl(120, 16%, 94%);
+    --card: hsl(158, 34%, 9%);
+    --card-foreground: hsl(120, 16%, 94%);
+    --popover: hsl(158, 34%, 9%);
+    --popover-foreground: hsl(120, 16%, 94%);
+    --primary: hsl(142, 62%, 45%);
+    --primary-foreground: hsl(158, 45%, 8%);
+    --secondary: hsl(158, 24%, 14%);
+    --secondary-foreground: hsl(120, 16%, 94%);
+    --muted: hsl(158, 24%, 12%);
+    --muted-foreground: hsl(140, 10%, 62%);
+    --accent: hsl(158, 24%, 16%);
+    --accent-foreground: hsl(120, 16%, 94%);
+    --destructive: hsl(350, 68%, 54%);
+    --destructive-foreground: hsl(0, 0%, 98%);
+    --border: hsl(158, 20%, 17%);
+    --input: hsl(158, 20%, 20%);
+    --ring: hsl(142, 62%, 45%);
+    --chart-1: hsl(142, 62%, 45%);
+    --chart-2: hsl(43, 92%, 55%);
+    --chart-3: hsl(350, 68%, 58%);
+    --chart-4: hsl(174, 52%, 45%);
+    --chart-5: hsl(199, 60%, 52%);
+    --sidebar-background: hsl(158, 45%, 5%);
+    --sidebar-foreground: hsl(120, 14%, 80%);
+    --sidebar-primary: hsl(43, 92%, 52%);
+    --sidebar-primary-foreground: hsl(158, 45%, 6%);
+    --sidebar-accent: hsl(158, 26%, 13%);
+    --sidebar-accent-foreground: hsl(120, 16%, 94%);
+    --sidebar-border: hsl(158, 22%, 14%);
+    --sidebar-ring: hsl(43, 92%, 52%);
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    /* Los datos de tabla necesitan cifras de ancho fijo para alinearse. */
+    table {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+@utility tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/*
+  Césped recién cortado: bandas alternas como se ven desde la tribuna.
+  Se usa solo en la cabecera pública, nunca detrás de texto denso.
+*/
+@utility pitch-stripes {
+    background-image: repeating-linear-gradient(100deg, rgb(255 255 255 / 0.045) 0 64px, transparent 64px 128px);
+}
+
+/* Línea de tiza: separador con la textura de la cal del campo. */
+@utility chalk-rule {
+    background-image: linear-gradient(to right, rgb(255 255 255 / 0.35) 0 8px, transparent 8px 16px);
+    background-size: 16px 1px;
+    background-repeat: repeat-x;
+    height: 1px;
+}
